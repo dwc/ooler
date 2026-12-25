@@ -85,13 +85,19 @@ class TestOolerClimate:
         """Test temperature unit when device is set to F."""
         entity = self._make_entity()
         entity.coordinator.client.state.temperature_unit = "F"
-        assert entity.temperature_unit == UnitOfTemperature.FAHRENHEIT
+        assert entity.native_temperature_unit == UnitOfTemperature.FAHRENHEIT
 
     def test_temperature_unit_celsius(self) -> None:
         """Test temperature unit when device is set to C."""
         entity = self._make_entity()
         entity.coordinator.client.state.temperature_unit = "C"
-        assert entity.temperature_unit == UnitOfTemperature.CELSIUS
+        assert entity.native_temperature_unit == UnitOfTemperature.CELSIUS
+
+    def test_no_deprecated_temperature_members(self) -> None:
+        """Test the entity uses the native temperature API (HA 2026.11+)."""
+        for name in ("temperature_unit", "current_temperature", "target_temperature"):
+            assert name not in Ooler.__dict__
+            assert f"native_{name}" in Ooler.__dict__
 
     def test_min_max_temp_fahrenheit(self) -> None:
         """Test min/max temp in Fahrenheit."""
@@ -110,12 +116,12 @@ class TestOolerClimate:
     def test_target_temperature(self) -> None:
         """Test target temperature returns set_temperature."""
         entity = self._make_entity()
-        assert entity.target_temperature == 72
+        assert entity.native_target_temperature == 72
 
     def test_current_temperature(self) -> None:
         """Test current temperature returns actual_temperature."""
         entity = self._make_entity()
-        assert entity.current_temperature == 74
+        assert entity.native_current_temperature == 74
 
     def test_fan_mode(self) -> None:
         """Test fan mode returns current mode."""
