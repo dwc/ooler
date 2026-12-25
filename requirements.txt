@@ -1,6 +1,7 @@
 colorlog==6.10.1
-homeassistant==2026.2.3
+homeassistant==2026.12.3
 ooler_ble_client==1.0.0
 pip>=21.3.1
-pytest-homeassistant-custom-component==0.13.316
+pytest-cov==7.1.0
+pytest-homeassistant[bluetooth]==2026.12.3
 ruff==0.15.7

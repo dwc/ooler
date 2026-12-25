@@ -23,24 +23,11 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: "3.13"
+          python-version: "3.14"
           cache: "pip"
 
       - name: Install requirements
         run: python3 -m pip install -r requirements.txt
-
-      - name: Install HA component dependencies
-        run: |
-          python3 -c "
-          import json, subprocess, pathlib, importlib.util
-          ha = pathlib.Path(importlib.util.find_spec('homeassistant').origin).parent
-          for comp in ['bluetooth', 'usb', 'bluetooth_adapters']:
-              manifest = ha / 'components' / comp / 'manifest.json'
-              if manifest.exists():
-                  reqs = json.loads(manifest.read_text()).get('requirements', [])
-                  if reqs:
-                      subprocess.check_call(['pip', 'install'] + reqs)
-          "
 
       - name: Run tests
         run: python3 -m pytest tests/ --cov=custom_components/ooler --cov-report=term-missing -W error::RuntimeWarning

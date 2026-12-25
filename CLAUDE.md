@@ -103,7 +103,10 @@ The Ooler app does not read schedule state from the device; it assumes it is the
 
 ## Testing
 
-- 242 tests, 100% coverage required (`pyproject.toml` fail-under=100)
+- 247 tests, 100% coverage required (`pyproject.toml` fail-under=100)
+- Test fixtures come from `pytest-homeassistant` (HA core's `packages/pytest-homeassistant`, released in lockstep with HA). Keep its version equal to the `homeassistant` pin in `requirements.txt`; the `[bluetooth]` extra supplies the bluetooth/usb component dependencies.
+- `-p no:respx` in `pyproject.toml` is required so HA can install its httpx alias before respx loads.
+- Since HA 2026.12, `str()` of a translated `HomeAssistantError` needs a running `hass`; assert on `translation_key` with `pytest.raises(..., check=lambda e: e.translation_key == "...")` instead of `match=`.
 - Tests use `MagicMock`/`AsyncMock` for the library client
 - `make_mock_hass()` closes coroutines passed to `async_create_task` to prevent unawaited coroutine warnings
 - Run: `pytest tests/ --cov=custom_components/ooler --cov-report=term-missing`

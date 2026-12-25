@@ -1,6 +1,6 @@
 {
   "name": "Ooler integration development",
-  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "image": "mcr.microsoft.com/devcontainers/python:3.14",
   "mounts": [
     "source=ooler-claude-home,target=/home/vscode/.claude,type=volume",
     "type=bind,source=/run/host-services/ssh-auth.sock,target=/run/host-services/ssh-auth.sock"
