@@ -71,7 +71,7 @@ class Ooler(OolerEntity, ClimateEntity):
         self._fan_modes: list[str] = ["Silent", "Regular", "Boost"]
 
     @property
-    def temperature_unit(self) -> str:
+    def native_temperature_unit(self) -> str:
         """Return temperature unit based on device setting."""
         if self.coordinator.client.state.temperature_unit == "C":
             return UnitOfTemperature.CELSIUS
@@ -92,12 +92,12 @@ class Ooler(OolerEntity, ClimateEntity):
         return DEFAULT_MAX_TEMP_F
 
     @property
-    def target_temperature(self) -> int | None:
+    def native_target_temperature(self) -> int | None:
         """Return the temperature we try to reach."""
         return self.coordinator.client.state.set_temperature
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the current temperature."""
         return self.coordinator.client.state.actual_temperature
 
@@ -129,8 +129,8 @@ class Ooler(OolerEntity, ClimateEntity):
         hvacmode = self.hvac_mode
         if hvacmode == HVACMode.OFF:
             return HVACAction.OFF
-        settemp = self.target_temperature
-        currenttemp = self.current_temperature
+        settemp = self.native_target_temperature
+        currenttemp = self.native_current_temperature
         if currenttemp is not None and settemp is not None:
             if currenttemp > settemp:
                 return HVACAction.COOLING
@@ -208,7 +208,7 @@ class Ooler(OolerEntity, ClimateEntity):
         temp = kwargs.get(ATTR_TEMPERATURE)
         if temp is None:
             raise ValueError("No target temperature provided.")
-        if temp == self.target_temperature:
+        if temp == self.native_target_temperature:
             return
         await self.coordinator.async_ensure_connected()
         await self.coordinator.client.set_temperature(int(temp))
